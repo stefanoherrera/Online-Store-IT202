@@ -1,0 +1,20 @@
+<div class="products-container">
+  <h2 class="products-subtitle">Products</h2>
+  <div class="products-grid">
+    <div *ngFor="let p of products; let i = index" 
+         class="product-card"
+         [class.featured]="i === 0">
+      <div class="product-image-wrapper">
+        <img [src]="p.image" [alt]="p.name" class="product-image">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">{{ p.name }}</h3>
+        <p class="product-description">{{ p.description }}</p>
+        <div class="product-footer">
+          <span class="product-price">${{ p.price }}</span>
+          <button (click)="buy(p)" class="buy-button">Buy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

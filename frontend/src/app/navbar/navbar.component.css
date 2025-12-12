@@ -1,0 +1,35 @@
+.navbar {
+  background-color: #1a1a1a;
+  border-bottom: 2px solid #333;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.nav-brand {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.nav-brand:hover {
+  opacity: 0.8;
+}
+
+.nav-brand h1 {
+  margin: 0;
+  color: #e0b34d;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}

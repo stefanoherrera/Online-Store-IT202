@@ -1,0 +1,32 @@
+<div *ngIf="product" class="review-container">
+  <h2 class="review-title">Review Your Order</h2>
+  
+  <div *ngIf="!orderSubmitted" class="review-card">
+    <div class="review-content">
+      <div class="review-left">
+        <img [src]="product.image" [alt]="product.name" class="review-image">
+      </div>
+      <div class="review-right">
+        <h3 class="review-product-name">{{ product.name }}</h3>
+        <p class="review-description">{{ product.description }}</p>
+        <p class="review-price">${{ product.price }}</p>
+        <button 
+          (click)="submitOrder()" 
+          [disabled]="loading"
+          class="submit-button"
+          [class.loading]="loading">
+          <span *ngIf="!loading">Submit Order</span>
+          <span *ngIf="loading">Submitting...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="orderSubmitted" class="success-message">
+    <h3>Your item will be delivered soon.</h3>
+  </div>
+</div>
+
+<div *ngIf="!product" class="no-product">
+  <p>No product selected. Please go back and select a product.</p>
+</div>
